@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "ImageImposter",
+  "version": "1.0",
+  "description": "Replaces Google Images with a prank image.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://www.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.google.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["prank.png"],
+      "matches": ["*://www.google.com/*"]
+    }
+  ]
+}
